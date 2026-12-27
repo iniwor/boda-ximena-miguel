@@ -931,6 +931,7 @@ const rsvpPromptClose = document.getElementById('rsvpPromptClose');
 const rsvpPromptLater = document.getElementById('rsvpPromptLater');
 const rsvpPromptKey = 'xm-rsvp-prompt-2027';
 let priorFocus = null;
+let rsvpPromptPending = false;
 
 function isRsvpCompleted() {
   return Boolean((guest && guest.confirmado) || document.getElementById('rsvpSuccess').classList.contains('show'));
@@ -940,7 +941,7 @@ function isRsvpInView() {
   return rect.top < innerHeight * .85 && rect.bottom > innerHeight * .15;
 }
 function updateRsvpShortcut() {
-  const active = rsvpPrompt.hidden && !isRsvpCompleted() && !isRsvpInView();
+  const active = !rsvpPromptPending && rsvpPrompt.hidden && !isRsvpCompleted() && !isRsvpInView();
   rsvpShortcut.classList.toggle('visible', active);
   rsvpShortcut.textContent = inviteCode ? 'Confirmar asistencia' : 'Ver confirmación';
 }
@@ -989,7 +990,14 @@ function initializeRsvpAccess() {
   if (!isRsvpCompleted() && location.hash !== '#rsvp') {
     let alreadySeen = false;
     try { alreadySeen = sessionStorage.getItem(rsvpPromptKey) === '1'; } catch (e) {}
-    if (!alreadySeen) setTimeout(showRsvpPrompt, 1600);
+    if (!alreadySeen) {
+      rsvpPromptPending = true;
+      setTimeout(() => {
+        rsvpPromptPending = false;
+        showRsvpPrompt();
+        updateRsvpShortcut();
+      }, 1600);
+    }
   }
   updateRsvpShortcut();
 }
