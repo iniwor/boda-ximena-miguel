@@ -88,13 +88,12 @@ h2.title{
 }
 .hero-top{position:relative;z-index:2;padding-top:3rem}
 .hero-line{width:1px;height:64px;background:rgba(59,58,52,.35);margin:2.2rem auto 0}
-.hero-date{
+.hero-monogram{
   position:relative;z-index:2;
-  margin-top:1.4rem;
-  font-weight:200;font-size:4.6rem;line-height:1.02;
-  color:var(--marfil);
-  text-shadow:0 1px 14px rgba(59,58,52,.18);
-  letter-spacing:.04em;
+  display:block;width:min(94%,410px);height:auto;
+  margin:1rem auto 0;
+  object-fit:contain;
+  filter:drop-shadow(0 1px 1px rgba(244,241,232,.16));
 }
 .hero-names{
   position:relative;z-index:2;margin-top:auto;padding:0 1rem 2.6rem;
@@ -353,7 +352,6 @@ h2.title{
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
 @media(min-width:520px){
-  .hero-date{font-size:5.2rem}
   .stack{max-width:560px;padding:1.8rem 1.4rem 3.5rem;gap:1.2rem}
   .card{padding:3.6rem 2.6rem}
   .card.flush{padding-left:0;padding-right:0}
@@ -376,7 +374,7 @@ h2.title{
         <div class="label" style="color:var(--tinta);opacity:.75">Save the date</div>
         <div class="hero-line"></div>
       </div>
-      <div class="hero-date">19<br>06<br>27</div>
+      <img class="hero-monogram" src="monograma-boda.svg" alt="Monograma de Ximena y Miguel · 19 de junio de 2027" width="880" height="710" fetchpriority="high">
       <div class="hero-names">
         <div class="serif">Ximena &amp; Miguel</div>
         <span>Nuestra boda</span>
