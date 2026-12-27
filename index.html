@@ -3,6 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="description" content="Nuestra boda. Acompáñanos a celebrar este día tan especial.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_MX">
+<meta property="og:url" content="https://iniwor.github.io/boda-ximena-miguel/">
+<meta property="og:title" content="Ximena &amp; Miguel · 19 · 06 · 27">
+<meta property="og:description" content="Nuestra boda. Acompáñanos a celebrar este día tan especial.">
+<meta property="og:image" content="https://iniwor.github.io/boda-ximena-miguel/vista-previa.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <title>Ximena &amp; Miguel · 19 · 06 · 27</title>
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -439,6 +449,7 @@ h2.title{
   30%{opacity:1}
   100%{opacity:1;-webkit-mask-position:0 0;mask-position:0 0}
 }
+.intro-activa{overflow:hidden}
 .intro-activa .portada > *{animation-play-state:paused}
 @media (prefers-reduced-motion:reduce){.intro.go img{animation:none;opacity:1;-webkit-mask-image:none;mask-image:none}}
 
@@ -467,9 +478,16 @@ h2.title{
 <div class="intro" id="intro" aria-hidden="true">
   <div class="intro-marca"><img src="monograma-intro.png" alt="" width="1100" height="997"></div>
 </div>
-<noscript><style>.intro{display:none}.portada > *{animation-play-state:running!important}</style></noscript>
+<noscript><style>.intro{display:none}body.intro-activa{overflow:auto}.portada > *{animation-play-state:running!important}</style></noscript>
 <script>
 (function () {
+  // la página siempre abre desde arriba (salvo enlaces con #sección)
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  // al recargar, quitar el #rsvp que dejaba el botón de confirmar
+  var nav = performance.getEntriesByType('navigation')[0];
+  if (nav && nav.type === 'reload' && location.hash === '#rsvp') history.replaceState(null, '', location.pathname + location.search);
+  function arriba() { if (!location.hash) window.scrollTo({ top: 0, left: 0, behavior: 'instant' }); }
+  arriba();
   var intro = document.getElementById('intro'), img = intro.querySelector('img');
   var iniciado = false, cerrado = false;
   function cerrar() {
@@ -1042,7 +1060,6 @@ function goToRsvp() {
     behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
     block: 'start'
   });
-  history.replaceState(null, '', location.pathname + location.search + '#rsvp');
   updateRsvpShortcut();
 }
 function showRsvpPrompt() {
