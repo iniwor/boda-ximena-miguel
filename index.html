@@ -175,15 +175,21 @@ h2.title{
 .gallery{
   display:flex;gap:.9rem;overflow-x:auto;
   scroll-snap-type:x mandatory;
-  padding:2rem 1.4rem 0;
+  padding:2rem 0 0;
   scrollbar-width:none;-webkit-overflow-scrolling:touch;
+  overscroll-behavior-x:contain;
+  touch-action:pan-y;
 }
 .gallery::-webkit-scrollbar{display:none}
+.gallery::before,.gallery::after{
+  content:"";flex:0 0 var(--gallery-edge,1.4rem);
+}
+.gallery.dragging{scroll-snap-type:none;scroll-behavior:auto}
+.gallery.dragging .g-slide{pointer-events:none}
+.gallery .g-slide,.gallery .g-photo{user-select:none;-webkit-user-select:none;-webkit-user-drag:none}
 @media(hover:hover) and (pointer:fine){
   .gallery{cursor:grab}
-  .gallery.dragging{cursor:grabbing;scroll-snap-type:none}
-  .gallery.dragging .g-slide{pointer-events:none}
-  .g-photo{user-select:none;-webkit-user-drag:none}
+  .gallery.dragging{cursor:grabbing}
 }
 .g-slide{
   flex:0 0 80%;max-width:360px;
@@ -200,9 +206,11 @@ h2.title{
   color:var(--marfil);text-align:center;
   background:linear-gradient(transparent,rgba(59,58,52,.45));
 }
-.g-dots{display:flex;justify-content:center;gap:.55rem;margin-top:1.3rem}
-.g-dot{width:6px;height:6px;border-radius:50%;background:var(--linea);transition:all .3s ease}
-.g-dot.on{background:var(--guinda);transform:scale(1.35)}
+.g-dots{display:flex;justify-content:center;gap:.1rem;margin-top:1.3rem}
+.g-dot{width:26px;height:26px;border:0;background:transparent;cursor:pointer;display:grid;place-items:center;padding:0}
+.g-dot::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--linea);transition:all .3s ease}
+.g-dot.on::before{background:var(--guinda);transform:scale(1.35)}
+.g-dot:focus-visible{outline:2px solid var(--guinda);outline-offset:1px;border-radius:50%}
 .g-hint{margin-top:.8rem;font-size:.62rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gris)}
 
 /* ---------- dress code ---------- */
@@ -494,7 +502,7 @@ h2.title{
         <figcaption class="g-caption">Y los que faltan por venir</figcaption>
       </figure>
     </div>
-    <div class="g-dots" id="gdots" aria-hidden="true"></div>
+    <div class="g-dots" id="gdots" role="group" aria-label="Elegir foto de la galería"></div>
     <div class="g-hint">Desliza con el dedo</div>
   </section>
 
@@ -692,30 +700,66 @@ function tick() {
 }
 tick(); setInterval(tick, 1000);
 
-/* ---------- Galería: dots sincronizados con el swipe ---------- */
+/* ---------- Galería: desplazamiento y selección sincronizados ---------- */
 const gallery = document.getElementById('gallery');
 const slides = [...gallery.querySelectorAll('.g-slide')];
 const dotsWrap = document.getElementById('gdots');
-slides.forEach((_, i) => {
-  const d = document.createElement('span');
-  d.className = 'g-dot' + (i === 0 ? ' on' : '');
-  dotsWrap.appendChild(d);
-});
-const dots = [...dotsWrap.children];
-let raf;
-gallery.addEventListener('scroll', () => {
-  cancelAnimationFrame(raf);
-  raf = requestAnimationFrame(() => {
-    const center = gallery.scrollLeft + gallery.clientWidth / 2;
-    let best = 0, bestDist = Infinity;
-    slides.forEach((s, i) => {
-      const mid = s.offsetLeft + s.offsetWidth / 2;
-      const dist = Math.abs(mid - center);
-      if (dist < bestDist) { bestDist = dist; best = i; }
-    });
-    dots.forEach((d, i) => d.classList.toggle('on', i === best));
+let activeSlide = 0;
+let galleryRaf = 0;
+
+function nearestSlide() {
+  const center = gallery.getBoundingClientRect().left + gallery.clientWidth / 2;
+  let nearest = 0, distance = Infinity;
+  slides.forEach((slide, index) => {
+    const box = slide.getBoundingClientRect();
+    const current = Math.abs(box.left + box.width / 2 - center);
+    if (current < distance) { distance = current; nearest = index; }
   });
+  return nearest;
+}
+function updateGalleryDots(index) {
+  activeSlide = index;
+  [...dotsWrap.children].forEach((dot, i) => {
+    dot.classList.toggle('on', i === index);
+    dot.setAttribute('aria-pressed', String(i === index));
+  });
+}
+function goToSlide(index, behavior = 'smooth') {
+  if (!slides.length) return;
+  index = Math.max(0, Math.min(slides.length - 1, index));
+  const box = slides[index].getBoundingClientRect();
+  const center = gallery.getBoundingClientRect().left + gallery.clientWidth / 2;
+  gallery.scrollTo({
+    left: gallery.scrollLeft + box.left + box.width / 2 - center,
+    behavior
+  });
+  updateGalleryDots(index);
+}
+function fitGalleryEdges() {
+  if (!slides.length) return;
+  const gap = parseFloat(getComputedStyle(gallery).columnGap) || 0;
+  const edge = Math.max(0, (gallery.clientWidth - slides[0].getBoundingClientRect().width) / 2 - gap);
+  gallery.style.setProperty('--gallery-edge', edge + 'px');
+  goToSlide(activeSlide, 'instant');
+}
+slides.forEach((_, index) => {
+  const dot = document.createElement('button');
+  dot.type = 'button';
+  dot.className = 'g-dot';
+  dot.setAttribute('aria-label', 'Ver foto ' + (index + 1) + ' de ' + slides.length);
+  dot.addEventListener('click', () => goToSlide(index));
+  dotsWrap.appendChild(dot);
+});
+updateGalleryDots(0);
+gallery.setAttribute('tabindex', '0');
+gallery.setAttribute('aria-label', 'Nuestra historia: galería de fotos');
+gallery.addEventListener('scroll', () => {
+  cancelAnimationFrame(galleryRaf);
+  galleryRaf = requestAnimationFrame(() => updateGalleryDots(nearestSlide()));
 }, { passive: true });
+fitGalleryEdges();
+window.addEventListener('resize', fitGalleryEdges);
+if ('ResizeObserver' in window) new ResizeObserver(fitGalleryEdges).observe(gallery);
 
 /* ---------- Copiar CLABE ---------- */
 const toast = document.getElementById('toast');
@@ -1019,57 +1063,69 @@ document.querySelectorAll('.g-photo').forEach(img => {
   img.src = fuentes[0];
 });
 
-/* ---------- Galería en escritorio: arrastre con mouse y teclado ---------- */
-(function galeriaEscritorio() {
-  let arrastrando = false, inicioX = 0, inicioScroll = 0, movido = 0;
+/* ---------- Galería: arrastre fiable con dedo, mouse o lápiz ---------- */
+(function enableGallerySwiping() {
+  let gesture = null;
+  let suppressClick = false;
 
+  gallery.addEventListener('dragstart', e => e.preventDefault());
   gallery.addEventListener('pointerdown', e => {
-    if (e.pointerType === 'touch') return;   // el táctil ya funciona nativo
-    arrastrando = true; movido = 0;
-    inicioX = e.clientX;
-    inicioScroll = gallery.scrollLeft;
+    if (gesture || (e.pointerType === 'mouse' && e.button !== 0)) return;
+    gesture = {
+      id: e.pointerId,
+      x: e.clientX,
+      y: e.clientY,
+      initialScroll: gallery.scrollLeft,
+      index: nearestSlide(),
+      dx: 0
+    };
     gallery.classList.add('dragging');
     try { gallery.setPointerCapture(e.pointerId); } catch (err) {}
   });
 
   gallery.addEventListener('pointermove', e => {
-    if (!arrastrando) return;
-    const delta = e.clientX - inicioX;
-    movido = Math.abs(delta);
-    gallery.scrollLeft = inicioScroll - delta;
+    if (!gesture || e.pointerId !== gesture.id) return;
+    const dx = e.clientX - gesture.x;
+    const dy = e.clientY - gesture.y;
+    if (e.pointerType === 'touch' && Math.abs(dy) > Math.abs(dx)) return;
+    gesture.dx = dx;
+    gallery.scrollLeft = gesture.initialScroll - dx;
+    if (e.cancelable && e.pointerType !== 'touch' && Math.abs(dx) > 5) e.preventDefault();
   });
 
-  function soltar(e) {
-    if (!arrastrando) return;
-    arrastrando = false;
+  function finishGesture(e) {
+    if (!gesture || e.pointerId !== gesture.id) return;
+    const { index, dx } = gesture;
+    gesture = null;
     gallery.classList.remove('dragging');
-    try { gallery.releasePointerCapture(e.pointerId); } catch (err) {}
-    // Ajuste suave a la foto más cercana
-    const centro = gallery.scrollLeft + gallery.clientWidth / 2;
-    let mejor = slides[0], dist = Infinity;
-    slides.forEach(s => {
-      const d = Math.abs(s.offsetLeft + s.offsetWidth / 2 - centro);
-      if (d < dist) { dist = d; mejor = s; }
-    });
-    gallery.scrollTo({
-      left: mejor.offsetLeft - (gallery.clientWidth - mejor.offsetWidth) / 2,
-      behavior: 'smooth'
-    });
+    try { if (gallery.hasPointerCapture(e.pointerId)) gallery.releasePointerCapture(e.pointerId); } catch (err) {}
+    if (e.type === 'pointercancel') {
+      goToSlide(nearestSlide());
+    } else if (Math.abs(dx) > 25) {
+      // Una foto por gesto, incluso cuando el deslizamiento fue corto.
+      goToSlide(index + (dx < 0 ? 1 : -1));
+    } else {
+      goToSlide(nearestSlide());
+    }
+    if (Math.abs(dx) > 6) {
+      suppressClick = true;
+      setTimeout(() => { suppressClick = false; }, 100);
+    }
   }
-  gallery.addEventListener('pointerup', soltar);
-  gallery.addEventListener('pointercancel', soltar);
-  gallery.addEventListener('pointerleave', soltar);
+  gallery.addEventListener('pointerup', finishGesture);
+  gallery.addEventListener('pointercancel', finishGesture);
+  gallery.addEventListener('lostpointercapture', finishGesture);
+  gallery.addEventListener('click', e => {
+    if (!suppressClick) return;
+    e.preventDefault();
+    e.stopPropagation();
+    suppressClick = false;
+  }, true);
 
-  // Evita que un arrastre se interprete como clic
-  gallery.addEventListener('click', e => { if (movido > 6) e.preventDefault(); }, true);
-
-  // Flechas del teclado cuando la galería está enfocada
-  gallery.setAttribute('tabindex', '0');
   gallery.addEventListener('keydown', e => {
     if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
     e.preventDefault();
-    const paso = slides[0].offsetWidth + 14;
-    gallery.scrollBy({ left: e.key === 'ArrowRight' ? paso : -paso, behavior: 'smooth' });
+    goToSlide(nearestSlide() + (e.key === 'ArrowRight' ? 1 : -1));
   });
 })();
 
