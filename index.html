@@ -107,7 +107,7 @@ h2.title{
 .portada-kicker::before{margin-right:0}
 .portada-monograma{display:block;width:min(100%,430px);height:auto;margin:2.2rem auto 1.8rem;animation-delay:.15s}
 .portada-sub{font-size:.72rem;letter-spacing:.38em;text-transform:uppercase;font-weight:400;animation-delay:.45s}
-@keyframes portada-in{from{opacity:0;translate:0 10px}to{opacity:1;translate:0 0}}
+@keyframes portada-in{from{opacity:0}to{opacity:1}}
 @media (prefers-reduced-motion:reduce){.portada > *{animation:none}}
 
 .hero-names{
@@ -421,19 +421,26 @@ h2.title{
 .intro{
   position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;
   background:var(--verde);
-  touch-action:none;cursor:pointer;transition:opacity .7s ease,visibility .7s;
+  touch-action:none;cursor:pointer;transition:opacity 1s cubic-bezier(.4,0,.2,1) .55s,visibility 0s 1.55s;
 }
-.intro img{width:min(72vw,380px);height:auto;opacity:0}
-.intro.go img{animation:intro-trazo 1.7s cubic-bezier(.45,0,.2,1) forwards}
+.intro img{
+  width:min(72vw,380px);height:auto;opacity:0;
+  -webkit-mask-image:linear-gradient(105deg,#000 34%,rgba(0,0,0,.5) 48%,transparent 64%);
+          mask-image:linear-gradient(105deg,#000 34%,rgba(0,0,0,.5) 48%,transparent 64%);
+  -webkit-mask-size:300% 100%;mask-size:300% 100%;
+  -webkit-mask-position:100% 0;mask-position:100% 0;
+}
+.intro.go img{animation:intro-trazo 2.1s cubic-bezier(.37,0,.63,1) forwards}
 .intro.out{opacity:0;visibility:hidden}
-.intro.out img{animation:none;opacity:1;transform:scale(1.04);transition:transform .7s ease}
+.intro-marca{transition:opacity .55s ease}
+.intro.out .intro-marca{opacity:0}
 @keyframes intro-trazo{
-  0%{opacity:0;transform:scale(.96);clip-path:inset(0 100% 0 0)}
-  15%{opacity:1}
-  100%{opacity:1;transform:none;clip-path:inset(0 0 0 0)}
+  0%{opacity:0;-webkit-mask-position:100% 0;mask-position:100% 0}
+  30%{opacity:1}
+  100%{opacity:1;-webkit-mask-position:0 0;mask-position:0 0}
 }
 .intro-activa .portada > *{animation-play-state:paused}
-@media (prefers-reduced-motion:reduce){.intro.go img{animation:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.intro.go img{animation:none;opacity:1;-webkit-mask-image:none;mask-image:none}}
 
 .toast{
   position:fixed;bottom:1.5rem;left:50%;transform:translate(-50%,20px);
@@ -458,7 +465,7 @@ h2.title{
 </head>
 <body class="intro-activa">
 <div class="intro" id="intro" aria-hidden="true">
-  <img src="monograma-intro.png" alt="" width="1100" height="997">
+  <div class="intro-marca"><img src="monograma-intro.png" alt="" width="1100" height="997"></div>
 </div>
 <noscript><style>.intro{display:none}.portada > *{animation-play-state:running!important}</style></noscript>
 <script>
@@ -469,14 +476,14 @@ h2.title{
     if (cerrado) return;
     cerrado = true;
     intro.classList.add('out');
-    document.body.classList.remove('intro-activa');
-    setTimeout(function () { intro.remove(); }, 800);
+    setTimeout(function () { document.body.classList.remove('intro-activa'); }, 550);
+    setTimeout(function () { intro.remove(); }, 1700);
   }
   function iniciar() {
     if (iniciado) return;
     iniciado = true;
     intro.classList.add('go');
-    setTimeout(cerrar, 2200);
+    setTimeout(cerrar, 2400);
   }
   if (img.complete) iniciar(); else { img.onload = iniciar; img.onerror = cerrar; }
   setTimeout(iniciar, 1500);          // conexión lenta: no esperar de más
@@ -1059,11 +1066,14 @@ function initializeRsvpAccess() {
     try { alreadySeen = sessionStorage.getItem(rsvpPromptKey) === '1'; } catch (e) {}
     if (!alreadySeen) {
       // el aviso sale cuando la lectura llega a «El gran día»
+      rsvpPromptPending = true;
       const granDia = document.querySelector('[aria-label="Itinerario"]');
       const vigia = new IntersectionObserver(entradas => {
         if (!entradas.some(e => e.isIntersecting)) return;
         vigia.disconnect();
+        rsvpPromptPending = false;
         showRsvpPrompt();
+        updateRsvpShortcut();
       }, { rootMargin: '0px 0px -45% 0px' });
       vigia.observe(granDia);
     }
