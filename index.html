@@ -384,33 +384,6 @@ h2.title{
 .rsvp-shortcut.visible{display:block}
 .rsvp-shortcut:hover{background:#faf7ef;border-color:var(--guinda)}
 .rsvp-shortcut:focus-visible{outline:3px solid var(--verde);outline-offset:3px}
-.rsvp-prompt{
-  position:fixed;inset:0;z-index:120;display:grid;place-items:center;
-  padding:1.2rem;background:rgba(37,35,33,.60);
-  -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);
-}
-.rsvp-prompt[hidden]{display:none}
-.rsvp-prompt-card{
-  position:relative;width:min(100%,410px);max-height:calc(100vh - 2.4rem);
-  overflow-y:auto;border-radius:9px;
-  background:var(--marfil);padding:2.5rem 1.8rem 2rem;
-  text-align:center;border:1px solid rgba(119,23,39,.2);
-  box-shadow:0 16px 55px rgba(0,0,0,.22);
-}
-.rsvp-prompt-close{
-  position:absolute;top:.6rem;right:.7rem;width:38px;height:38px;
-  display:grid;place-items:center;background:transparent;color:var(--gris);
-  border:0;border-radius:50%;font:300 1.6rem 'Jost',sans-serif;cursor:pointer;
-}
-.rsvp-prompt-close:hover,.rsvp-prompt-close:focus-visible{color:var(--guinda);background:rgba(119,23,39,.07)}
-.rsvp-prompt-monogram{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.45rem;color:var(--guinda)}
-.rsvp-prompt-title{font-family:'Cormorant Garamond',serif;font-size:2.45rem;font-weight:500;color:var(--guinda);line-height:1.15;margin-top:1rem}
-.rsvp-prompt-copy{font-size:.96rem;color:var(--gris);margin:1rem 0 1.5rem;line-height:1.65}
-.rsvp-prompt-actions{display:flex;flex-direction:column;align-items:stretch;gap:.75rem}
-.rsvp-prompt-primary{width:100%;margin-top:0}
-.rsvp-prompt-later{border:0;background:transparent;padding:.55rem;color:var(--gris);font:400 .8rem 'Jost',sans-serif;cursor:pointer}
-.rsvp-prompt-later:hover,.rsvp-prompt-later:focus-visible{color:var(--guinda);text-decoration:underline}
-@media(prefers-reduced-motion:reduce){.rsvp-prompt{-webkit-backdrop-filter:none;backdrop-filter:none}}
 
 /* ---------- cierre ---------- */
 .closing{min-height:420px;justify-content:flex-end}
@@ -811,21 +784,7 @@ h2.title{
 
 </div>
 
-<button class="rsvp-shortcut" id="rsvpShortcut" type="button">Confirmar asistencia</button>
-<div class="rsvp-prompt" id="rsvpPrompt" role="dialog" aria-modal="true" aria-labelledby="rsvpPromptTitle" aria-describedby="rsvpPromptCopy" hidden>
-  <div class="rsvp-prompt-card">
-    <button class="rsvp-prompt-close" id="rsvpPromptClose" type="button" aria-label="Cerrar aviso">×</button>
-    <div class="rsvp-prompt-monogram" aria-hidden="true">X · M</div>
-    <div class="dot-divider"></div>
-    <h2 class="rsvp-prompt-title" id="rsvpPromptTitle">¿Nos acompañas?</h2>
-    <p class="rsvp-prompt-copy" id="rsvpPromptCopy">Ayúdanos a preparar nuestro gran día. Confirma tu asistencia antes del 19 de mayo de 2027.</p>
-    <div class="rsvp-prompt-actions">
-      <button class="btn rsvp-prompt-primary" id="rsvpPromptGo" type="button">Confirmar asistencia</button>
-      <button class="rsvp-prompt-later" id="rsvpPromptLater" type="button">Prefiero ver la invitación primero</button>
-    </div>
-  </div>
-</div>
-
+<button class="rsvp-shortcut" id="rsvpShortcut" type="button">Confirma tu asistencia</button>
 <div class="toast" id="toast">CLABE copiada</div>
 
 
@@ -1011,50 +970,19 @@ async function loadGuest() {
     lockedMsg.innerHTML = 'No pudimos verificar tu invitación.<br>Revisa tu conexión y recarga la página.';
   }
 }
-/* ---------- Confirmación visible desde cualquier parte de la invitación ----------
-   El aviso aparece una sola vez por pestaña. El enlace personal
-   es indispensable para habilitar el formulario, por eso se adapta el mensaje. */
+/* ---------- Botón flotante de confirmación ----------
+   Fijo desde que abre la página; desaparece al llegar al formulario. */
 const rsvpSection = document.getElementById('rsvp');
-const rsvpPrompt = document.getElementById('rsvpPrompt');
 const rsvpShortcut = document.getElementById('rsvpShortcut');
-const rsvpPromptGo = document.getElementById('rsvpPromptGo');
-const rsvpPromptCopy = document.getElementById('rsvpPromptCopy');
-const rsvpPromptClose = document.getElementById('rsvpPromptClose');
-const rsvpPromptLater = document.getElementById('rsvpPromptLater');
-const rsvpPromptKey = 'xm-rsvp-prompt-2027';
-let priorFocus = null;
-let rsvpPromptPending = false;
 
 function isRsvpCompleted() {
   return Boolean((guest && guest.confirmado) || document.getElementById('rsvpSuccess').classList.contains('show'));
 }
-function isRsvpInView() {
-  const rect = rsvpSection.getBoundingClientRect();
-  return rect.top < innerHeight * .85 && rect.bottom > innerHeight * .15;
-}
 function updateRsvpShortcut() {
-  const active = !rsvpPromptPending && rsvpPrompt.hidden && !isRsvpCompleted() && !isRsvpInView();
-  rsvpShortcut.classList.toggle('visible', active);
-  rsvpShortcut.textContent = inviteCode ? 'Confirmar asistencia' : 'Ver confirmación';
-}
-function closeRsvpPrompt(restoreFocus = true) {
-  if (rsvpPrompt.hidden) return;
-  rsvpPrompt.hidden = true;
-  document.body.style.overflow = '';
-  document.removeEventListener('keydown', onRsvpPromptKeydown);
-  if (restoreFocus && priorFocus && typeof priorFocus.focus === 'function') priorFocus.focus({ preventScroll: true });
-  updateRsvpShortcut();
-}
-function onRsvpPromptKeydown(event) {
-  if (event.key === 'Escape') { closeRsvpPrompt(); return; }
-  if (event.key !== 'Tab') return;
-  const focusables = [rsvpPromptClose, rsvpPromptGo, rsvpPromptLater];
-  const index = focusables.indexOf(document.activeElement);
-  if (event.shiftKey && index <= 0) { event.preventDefault(); focusables[2].focus(); }
-  if (!event.shiftKey && index === 2) { event.preventDefault(); focusables[0].focus(); }
+  const llego = rsvpSection.getBoundingClientRect().top < innerHeight * .85;
+  rsvpShortcut.classList.toggle('visible', !llego && !isRsvpCompleted());
 }
 function goToRsvp() {
-  closeRsvpPrompt(false);
   rsvpSection.focus({ preventScroll: true });
   rsvpSection.scrollIntoView({
     behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
@@ -1062,50 +990,12 @@ function goToRsvp() {
   });
   updateRsvpShortcut();
 }
-function showRsvpPrompt() {
-  if (isRsvpCompleted() || location.hash === '#rsvp') return;
-  priorFocus = document.activeElement;
-  const personal = Boolean(inviteCode && guest);
-  rsvpPromptCopy.textContent = personal
-    ? 'Ayúdanos a preparar nuestro gran día. Confirma tu asistencia antes del 19 de mayo de 2027.'
-    : 'Para confirmar necesitas el enlace personal que te enviamos. En la sección de asistencia encontrarás más información.';
-  rsvpPromptGo.textContent = personal ? 'Confirmar asistencia' : 'Ver cómo confirmar';
-  rsvpPrompt.hidden = false;
-  document.body.style.overflow = 'hidden';
-  document.addEventListener('keydown', onRsvpPromptKeydown);
-  rsvpPromptClose.focus();
-  updateRsvpShortcut();
-  try { sessionStorage.setItem(rsvpPromptKey, '1'); } catch (e) {}
-}
-function initializeRsvpAccess() {
-  if (!isRsvpCompleted() && location.hash !== '#rsvp') {
-    let alreadySeen = false;
-    try { alreadySeen = sessionStorage.getItem(rsvpPromptKey) === '1'; } catch (e) {}
-    if (!alreadySeen) {
-      // el aviso sale cuando la lectura llega a «El gran día»
-      rsvpPromptPending = true;
-      const granDia = document.querySelector('[aria-label="Itinerario"]');
-      const vigia = new IntersectionObserver(entradas => {
-        if (!entradas.some(e => e.isIntersecting)) return;
-        vigia.disconnect();
-        rsvpPromptPending = false;
-        showRsvpPrompt();
-        updateRsvpShortcut();
-      }, { rootMargin: '0px 0px -45% 0px' });
-      vigia.observe(granDia);
-    }
-  }
-  updateRsvpShortcut();
-}
-rsvpPromptClose.addEventListener('click', () => closeRsvpPrompt());
-rsvpPromptLater.addEventListener('click', () => closeRsvpPrompt());
-rsvpPromptGo.addEventListener('click', goToRsvp);
 rsvpShortcut.addEventListener('click', goToRsvp);
-rsvpPrompt.addEventListener('click', e => { if (e.target === rsvpPrompt) closeRsvpPrompt(); });
 window.addEventListener('scroll', updateRsvpShortcut, { passive: true });
 window.addEventListener('resize', updateRsvpShortcut);
+updateRsvpShortcut();
 
-loadGuest().finally(initializeRsvpAccess);
+loadGuest().finally(updateRsvpShortcut);
 
 /* ---------- Votación Japón vs Italia ---------- */
 const VOTE_KEY = 'boda:votos-lunademiel';
