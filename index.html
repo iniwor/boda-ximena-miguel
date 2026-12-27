@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Ximena &amp; Miguel · 19 · 06 · 27</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,400;1,500&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
@@ -14,8 +16,8 @@
   --verde-linea:rgba(244,241,232,.4);
   --marfil:#F4F1E8;
   --greige:#D8D2C5;
-  --guinda:#6E2B36;
-  --guinda-claro:#8A404C;
+  --guinda:#771727;
+  --guinda-claro:#932B3B;
   --tinta:#3B3A34;
   --gris:#6E6C62;
   --linea:rgba(59,58,52,.22);
@@ -88,8 +90,7 @@ h2.title{
 }
 /* ---------- portada ---------- */
 .card.portada{
-  --vino:#771727;
-  position:relative;background:#fff;color:var(--vino);
+  position:relative;background:#fff;color:var(--guinda);
   padding:3.4rem 1.6rem 3.2rem;
   box-shadow:0 14px 34px -22px rgba(59,58,52,.45);
 }
@@ -161,7 +162,7 @@ h2.title{
 }
 .tl-art{text-align:left;padding-left:.6rem}
 .tl-item.alt .tl-art{grid-column:1;grid-row:1;text-align:right;padding-left:0;padding-right:.6rem}
-.tl-art svg{width:52px;height:44px;opacity:.85}
+.tl-art svg{width:52px;height:52px}
 
 /* ---------- ubicación ---------- */
 .venue-name{font-size:1.7rem;font-weight:500;margin-top:1.4rem}
@@ -232,7 +233,7 @@ h2.title{
 
 /* ---------- códigos ---------- */
 .mini-codes{display:flex;flex-direction:column;gap:2.4rem;margin-top:2.2rem}
-.mini-code svg{width:36px;height:36px;margin-bottom:.7rem}
+.mini-code svg{width:52px;height:52px;margin-bottom:.7rem}
 .mini-code h3{font-size:.82rem;letter-spacing:.3em;text-transform:uppercase;font-weight:400;color:var(--guinda)}
 .mini-code p{margin-top:.7rem;font-size:.92rem;color:var(--gris)}
 .code-list{margin-top:.8rem;list-style:none;font-size:.92rem;color:var(--gris)}
@@ -258,7 +259,7 @@ h2.title{
   font-family:inherit;color:inherit;
 }
 .vote-card:active{transform:scale(.97)}
-.vote-card svg{width:48px;height:48px;margin-bottom:.6rem}
+.vote-card svg{width:52px;height:52px;margin-bottom:.6rem}
 .vote-card h4{font-size:.8rem;letter-spacing:.24em;text-transform:uppercase;font-weight:400}
 .vote-card p{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:.9rem;color:var(--gris);margin-top:.3rem}
 .vote-card.chosen{border-color:var(--guinda);box-shadow:0 0 0 1px var(--guinda)}
@@ -277,7 +278,7 @@ h2.title{
 .rsvp-intro{margin-top:1.4rem;font-size:.95rem;color:var(--gris)}
 .rsvp-locked{display:none;margin-top:2rem;padding:2.4rem 1.2rem;background:rgba(59,58,52,.04);border:1px solid var(--linea);border-radius:6px}
 .rsvp-locked.show{display:block}
-.rsvp-locked svg{width:36px;height:36px;margin-bottom:1rem}
+.rsvp-locked svg{width:52px;height:52px;margin-bottom:1rem}
 .rsvp-locked p{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.2rem;color:var(--gris);line-height:1.5}
 .invite-banner{display:none;margin-top:2rem;padding:1.8rem 1.2rem;background:var(--verde);color:var(--marfil);border-radius:6px}
 .invite-banner.show{display:block}
@@ -379,7 +380,7 @@ h2.title{
   position:relative;width:min(100%,410px);max-height:calc(100vh - 2.4rem);
   overflow-y:auto;border-radius:9px;
   background:var(--marfil);padding:2.5rem 1.8rem 2rem;
-  text-align:center;border:1px solid rgba(110,43,54,.2);
+  text-align:center;border:1px solid rgba(119,23,39,.2);
   box-shadow:0 16px 55px rgba(0,0,0,.22);
 }
 .rsvp-prompt-close{
@@ -387,7 +388,7 @@ h2.title{
   display:grid;place-items:center;background:transparent;color:var(--gris);
   border:0;border-radius:50%;font:300 1.6rem 'Jost',sans-serif;cursor:pointer;
 }
-.rsvp-prompt-close:hover,.rsvp-prompt-close:focus-visible{color:var(--guinda);background:rgba(110,43,54,.07)}
+.rsvp-prompt-close:hover,.rsvp-prompt-close:focus-visible{color:var(--guinda);background:rgba(119,23,39,.07)}
 .rsvp-prompt-monogram{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.45rem;color:var(--guinda)}
 .rsvp-prompt-title{font-family:'Cormorant Garamond',serif;font-size:2.45rem;font-weight:500;color:var(--guinda);line-height:1.15;margin-top:1rem}
 .rsvp-prompt-copy{font-size:.96rem;color:var(--gris);margin:1rem 0 1.5rem;line-height:1.65}
@@ -459,24 +460,24 @@ h2.title{
       <div class="tl-item">
         <div class="tl-time"><div class="tl-hour">15:30</div><span class="tl-name">Bienvenida</span></div>
         <div class="tl-icon"><i></i></div>
-        <div class="tl-art"><svg viewBox="0 0 52 44" fill="none" stroke="#5E6957" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Mano saludando"><path d="M16 33c-3-3-5-7-7-10-1.5-2.5 1-4 3-2l6 5V13c0-3 4-3 4 0v11V9c0-3 4-3 4 0v15V12c0-3 4-3 4 0v12-9c0-3 4-3 4 0v13c0 7-5 11-12 11h-2c-2 0-3-2-4-6z"/><path d="M39 12q4 3 4 8M40 6q8 5 8 13" stroke="#6E2B36"/></svg></div>
+        <div class="tl-art"><svg class="ico" viewBox="0 0 64 64" role="img" aria-label="Arco de entrada" fill="none" stroke="#771727" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 55V30a18 18 0 0 1 36 0v25M20 55V31a12 12 0 0 1 24 0v24M9 55h46M32 12V7M32 9c-2-4-6-4-8-3 1 3 4 4 8 3ZM32 9c2-4 6-4 8-3-1 3-4 4-8 3Z"/></svg></div>
       </div>
       <div class="tl-item alt">
         <div class="tl-spacer"></div>
         <div class="tl-icon"><i></i></div>
         <div class="tl-time"><div class="tl-hour">16:00</div><span class="tl-name">Ceremonia<br>civil</span></div>
-        <div class="tl-art"><svg viewBox="0 0 52 44" fill="none" stroke="#5E6957" stroke-width="1.2"><circle cx="20" cy="26" r="9"/><circle cx="32" cy="26" r="9"/><path d="M26 10 l2.4 4.6 5 .8 -3.6 3.6 .8 5 -4.6 -2.4 -4.6 2.4 .8 -5 -3.6 -3.6 5 -.8z" stroke="#6E2B36"/></svg></div>
+        <div class="tl-art"><svg class="ico" viewBox="0 0 64 64" role="img" aria-label="Anillos" fill="none" stroke="#771727" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M25 24a13 13 0 1 0 .1 0M39 24a13 13 0 1 0 .1 0M32 15l-5-6 3-4h4l3 4Z"/></svg></div>
       </div>
       <div class="tl-item">
         <div class="tl-time"><div class="tl-hour">17:00</div><span class="tl-name">Recepción</span></div>
         <div class="tl-icon"><i></i></div>
-        <div class="tl-art"><svg viewBox="0 0 52 44" fill="none" stroke="#5E6957" stroke-width="1.2"><path d="M7 36h38M13 36V23q13-23 26 0v13M19 36V26q7-12 14 0v10" /><path d="M12 14q5-6 11-4M40 14q-5-6-11-4M26 7v7" stroke="#6E2B36"/></svg></div>
+        <div class="tl-art"><svg class="ico" viewBox="0 0 64 64" role="img" aria-label="Copas brindando" fill="none" stroke="#771727" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 19l13-3.5c3 10 1.5 18-4 19.5s-10.5-5.5-9-16ZM23 35l4.5 17M21 53.5l13-3.5M50 19l-13-3.5c-3 10-1.5 18 4 19.5s10.5-5.5 9-16ZM41 35l-4.5 17M43 53.5l-13-3.5M32 5v5M25 7l2.5 3.5M39 7l-2.5 3.5"/></svg></div>
       </div>
       <div class="tl-item alt">
         <div class="tl-spacer"></div>
         <div class="tl-icon"><i></i></div>
         <div class="tl-time"><div class="tl-hour">19:00</div><span class="tl-name">Banquete</span></div>
-        <div class="tl-art"><svg viewBox="0 0 52 44" fill="none" stroke="#5E6957" stroke-width="1.2"><circle cx="26" cy="22" r="11"/><circle cx="26" cy="22" r="6.5" stroke="#6E2B36"/><path d="M8 12 v10 m-2.5 -10 v6 m5 -6 v6 M8 22 v10 M44 12 q-3 6 0 10 v10"/></svg></div>
+        <div class="tl-art"><svg class="ico" viewBox="0 0 64 64" role="img" aria-label="Plato y cubiertos" fill="none" stroke="#771727" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M32 17a15 15 0 1 0 .1 0M32 23a9 9 0 1 0 .1 0M5 14v11a4.5 4.5 0 0 0 9 0V14M9.5 14v36M58 13c-4.5 2-6.5 9-6 21h6ZM55 34v16"/></svg></div>
       </div>
     </div>
   </section>
@@ -500,7 +501,7 @@ h2.title{
         <img class="g-photo" data-drive="1ktl4J5F9_bPbRs8s0xNIj14P7KGZ9Nsj" alt="Ximena y Miguel" loading="lazy" referrerpolicy="no-referrer">
         <svg viewBox="0 0 300 400" aria-label="Ilustración: el amanecer en la peña">
           <rect width="300" height="400" fill="#E7E1D2"/>
-          <circle cx="150" cy="170" r="48" fill="none" stroke="#6E2B36" stroke-width="1.3"/>
+          <circle cx="150" cy="170" r="48" fill="none" stroke="#771727" stroke-width="1.3"/>
           <circle cx="150" cy="170" r="36" fill="#DECDB2" opacity=".85"/>
           <path d="M20 300 L100 205 L160 275 L220 195 L280 300" fill="none" stroke="#5E6957" stroke-width="1.3"/>
           <path d="M20 322 h260 M20 338 h260" stroke="#75806B" stroke-width="1" opacity=".55"/>
@@ -511,7 +512,7 @@ h2.title{
         <img class="g-photo" data-drive="1uXEmj9zEo6N6XOOpe6iYYU7zgoKaR7up" alt="Ximena y Miguel" loading="lazy" referrerpolicy="no-referrer">
         <svg viewBox="0 0 300 400" aria-label="Ilustración: los anillos">
           <rect width="300" height="400" fill="#F0EBDD"/>
-          <circle cx="128" cy="200" r="46" fill="none" stroke="#6E2B36" stroke-width="1.5"/>
+          <circle cx="128" cy="200" r="46" fill="none" stroke="#771727" stroke-width="1.5"/>
           <circle cx="172" cy="200" r="46" fill="none" stroke="#75806B" stroke-width="1.5"/>
           <path d="M150 122 l6 12 12 2 -9 9 2 13 -11 -6 -11 6 2 -13 -9 -9 12 -2z" fill="#5E6957" opacity=".85"/>
           <path d="M70 318 q80 -24 160 0" stroke="#75806B" stroke-width="1.1" fill="none"/>
@@ -531,8 +532,8 @@ h2.title{
             <ellipse cx="98" cy="182" rx="14" ry="24" transform="rotate(-32 98 182)"/>
             <ellipse cx="206" cy="158" rx="14" ry="24" transform="rotate(28 206 158)"/>
           </g>
-          <circle cx="150" cy="140" r="20" fill="none" stroke="#6E2B36" stroke-width="1.4"/>
-          <circle cx="150" cy="140" r="9" fill="#6E2B36" opacity=".75"/>
+          <circle cx="150" cy="140" r="20" fill="none" stroke="#771727" stroke-width="1.4"/>
+          <circle cx="150" cy="140" r="9" fill="#771727" opacity=".75"/>
           <path d="M120 340 h60" stroke="#5E6957" stroke-width="1.3"/>
         </svg>
         <figcaption class="g-caption">Cada aventura juntos</figcaption>
@@ -541,7 +542,7 @@ h2.title{
         <img class="g-photo" data-drive="1e8GBQ7vbM02GhI9_Ub2ofA3NFs7wmTtY" alt="Ximena y Miguel" loading="lazy" referrerpolicy="no-referrer">
         <svg viewBox="0 0 300 400" aria-label="Ilustración: brindis">
           <rect width="300" height="400" fill="#F0EBDD"/>
-          <g stroke="#6E2B36" stroke-width="1.4" fill="none">
+          <g stroke="#771727" stroke-width="1.4" fill="none">
             <path d="M110 150 q0 55 26 62 v56 h-24"/>
             <path d="M84 150 h52 q-2 40 -26 48 q-24 -8 -26 -48z"/>
             <path d="M216 150 q0 55 -26 62 v56 h24"/>
@@ -573,12 +574,12 @@ h2.title{
     <div class="dot-divider"></div>
     <div class="mini-codes">
       <div class="mini-code">
-        <svg viewBox="0 0 38 38" fill="none" stroke="#6E2B36" stroke-width="1.3"><path d="M12 6 h14 q-1 12 -7 15 q-6 -3 -7 -15z"/><path d="M19 21 v9 m-6 0 h12" stroke="#5E6957"/></svg>
+        <svg class="ico" viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="#771727" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12h24c0 16-4 24-12 24s-12-8-12-24ZM32 36v18M23 54h18M21 22h22"/></svg>
         <h3>Bebidas</h3>
         <p>Barra libre durante la fiesta: vino, destilados, cerveza y opciones sin alcohol.</p>
       </div>
       <div class="mini-code">
-        <svg viewBox="0 0 38 38" fill="none" stroke="#6E2B36" stroke-width="1.3"><rect x="8" y="8" width="22" height="24"/><path d="M13 16 h12 M13 21 h12 M13 26 h7" stroke="#5E6957"/></svg>
+        <svg class="ico" viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="#771727" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 9h30v46H17ZM23 21l3 3 5-6M36 21h6M23 33l3 3 5-6M36 33h6M23 45l3 3 5-6M36 45h6"/></svg>
         <h3>Asistencia</h3>
         <ul class="code-list">
           <li>No mascotas, aunque las adoramos</li>
@@ -587,12 +588,12 @@ h2.title{
         </ul>
       </div>
       <div class="mini-code">
-        <svg viewBox="0 0 38 38" fill="none" stroke="#6E2B36" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Sombrilla"><path d="M4 19C5 10 11 6 19 6s14 4 15 13c-4-3-8-3-11 0-3-3-6-3-9 0-3-3-7-3-10 0z"/><path d="M19 6v25c0 3 2 5 5 5s5-2 5-5" stroke="#5E6957"/><path d="M9 7l-2-2M29 7l2-2" stroke="#6E2B36"/></svg>
+        <svg class="ico" viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="#771727" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 33C10 20 20 12 32 12s22 8 23 21c-4-4-11-4-15 0-4-4-12-4-16 0-4-4-11-4-15 0ZM32 12V8M32 30v21a4.5 4.5 0 0 1-9 0"/></svg>
         <h3>Prepárate para el clima</h3>
         <p>Te recomendamos llevar sombrilla y algo para abrigarte durante la tarde-noche.</p>
       </div>
       <div class="mini-code">
-        <svg viewBox="0 0 38 38" fill="none" stroke="#6E2B36" stroke-width="1.3"><path d="M7 24 l4 -10 h16 l4 10 v7 H7z M11 14 l3 -6 h10 l3 6" /><path d="M7 24 h24 M11 31 v3 M27 31 v3" stroke="#5E6957"/><circle cx="13" cy="27" r="2"/><circle cx="25" cy="27" r="2"/></svg>
+        <svg class="ico" viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="#771727" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 46V35l5-3 5-12q1-2 3-2h18q2 0 3 2l5 12 5 3v11ZM15 32h34M15 46v6h7v-6M42 46v6h7v-6M16 39h7M41 39h7"/></svg>
         <h3>Valet parking</h3>
         <p>Servicio de valet parking con costo de $80.</p>
       </div>
@@ -620,12 +621,12 @@ h2.title{
     <p class="vote-sub">Vota por tu destino favorito y ayúdanos a decidir.</p>
     <div class="vote-grid" id="voteGrid">
       <button class="vote-card" type="button" data-dest="japon">
-        <svg viewBox="0 0 52 52" fill="none" stroke="#6E2B36" stroke-width="1.5"><path d="M8 16 h36 M12 16 q14 -8 28 0"/><path d="M14 16 v24 M38 16 v24 M11 26 h30"/><circle cx="26" cy="8" r="3" fill="#5E6957" stroke="none"/></svg>
+        <svg class="ico" viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="#771727" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 15q24 7 48 0M13 27h38M20 20l-3 35M44 20l3 35M32 20v7"/></svg>
         <h4>Japón</h4>
         <p>Templos, sakura y ramen</p>
       </button>
       <button class="vote-card" type="button" data-dest="italia">
-        <svg viewBox="0 0 52 52" fill="none" stroke="#5E6957" stroke-width="1.5"><path d="M8 42 h36 M10 42 v-20 a4 4 0 0 1 8 0 v20 M22 42 v-20 a4 4 0 0 1 8 0 v20 M34 42 v-20 a4 4 0 0 1 8 0 v20"/><path d="M8 16 h36"/><path d="M12 16 l14 -8 14 8" stroke="#6E2B36" stroke-width="1.3"/></svg>
+        <svg class="ico" viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="#771727" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 53h46M12 53V37a5 5 0 0 1 10 0v16M27 53V37a5 5 0 0 1 10 0v16M42 53V37a5 5 0 0 1 10 0v16M9 27h46M12 27l20-13 20 13"/></svg>
         <h4>Italia</h4>
         <p>Toscana, pasta y vino</p>
       </button>
@@ -649,7 +650,7 @@ h2.title{
     <div class="dot-divider"></div>
     <p class="rsvp-intro">Por favor confirma tu presencia antes del 19 de mayo de 2027, para poder planear nuestra boda de la mejor manera.</p>
     <div class="rsvp-locked" id="rsvpLocked">
-      <svg viewBox="0 0 38 38" fill="none"><rect x="9" y="17" width="20" height="15" stroke="#6E2B36" stroke-width="1.4"/><path d="M13 17 v-4 a6 6 0 0 1 12 0 v4" stroke="#5E6957" stroke-width="1.4"/><circle cx="19" cy="24" r="2" fill="#6E2B36"/></svg>
+      <svg class="ico" viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="#771727" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 29h28v25H18ZM23 29v-8a9 9 0 0 1 18 0v8M32 39a3 3 0 1 0 .1 0M32 45v4"/></svg>
       <p id="lockedMsg">Esta invitación es personal.<br>Ingresa con el enlace que te enviaron Ximena y Miguel.</p>
     </div>
     <div class="invite-banner" id="inviteBanner">
@@ -713,12 +714,12 @@ h2.title{
 
   <div class="mini-player" id="miniPlayer" aria-label="Música">
     <button class="mp-btn" id="mpPlay" type="button" aria-label="Reproducir o pausar música">
-      <svg class="ic-play" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4 l14 8 -14 8z"/></svg>
-      <svg class="ic-pause" viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="4" width="5" height="16" rx="1"/><rect x="14" y="4" width="5" height="16" rx="1"/></svg>
+      <svg class="ic-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5 l11 7 -11 7z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>
+      <svg class="ic-pause" viewBox="0 0 24 24" fill="currentColor"><path d="M9 5v14M15 5v14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
     </button>
     <button class="mp-btn" id="mpMute" type="button" aria-label="Silenciar música">
-      <svg class="ic-sound" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 9 h4 l5 -4 v14 l-5 -4 H4z" fill="currentColor" stroke="none"/><path d="M17 8.5 a5 5 0 0 1 0 7"/></svg>
-      <svg class="ic-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 9 h4 l5 -4 v14 l-5 -4 H4z" fill="currentColor" stroke="none"/><path d="M17 9 l5 6 M22 9 l-5 6"/></svg>
+      <svg class="ic-sound" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9 h4 l5 -4 v14 l-5 -4 H4z"/><path d="M17 8.5 a5 5 0 0 1 0 7"/></svg>
+      <svg class="ic-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9 h4 l5 -4 v14 l-5 -4 H4z"/><path d="M17 9 l5 6 M22 9 l-5 6"/></svg>
     </button>
     <audio id="audio" loop preload="auto" playsinline></audio>
   </div>
