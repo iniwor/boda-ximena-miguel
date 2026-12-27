@@ -126,6 +126,9 @@ h2.title{
 /* ---------- countdown ---------- */
 .countdown{display:grid;grid-template-columns:repeat(4,1fr);margin-top:2rem}
 .count-unit{position:relative}
+.green .count-num{color:var(--marfil)}
+.green .count-label{color:rgba(244,241,232,.75)}
+.green .count-unit:not(:last-child)::after{background:var(--verde-linea)}
 .count-unit:not(:last-child)::after{
   content:'';position:absolute;right:0;top:18%;height:64%;width:1px;background:var(--linea);
 }
@@ -497,7 +500,7 @@ h2.title{
   </section>
 
   <!-- ============ CUENTA REGRESIVA ============ -->
-  <section class="card reveal" aria-label="Cuenta regresiva">
+  <section class="card green reveal" aria-label="Cuenta regresiva">
     <h2 class="title">Cuenta regresiva</h2>
     <div class="dot-divider"></div>
     <div class="countdown" id="countdown">
@@ -1054,12 +1057,14 @@ function initializeRsvpAccess() {
     let alreadySeen = false;
     try { alreadySeen = sessionStorage.getItem(rsvpPromptKey) === '1'; } catch (e) {}
     if (!alreadySeen) {
-      rsvpPromptPending = true;
-      setTimeout(() => {
-        rsvpPromptPending = false;
+      // el aviso sale cuando la lectura llega a «El gran día»
+      const granDia = document.querySelector('[aria-label="Itinerario"]');
+      const vigia = new IntersectionObserver(entradas => {
+        if (!entradas.some(e => e.isIntersecting)) return;
+        vigia.disconnect();
         showRsvpPrompt();
-        updateRsvpShortcut();
-      }, 4200);
+      }, { rootMargin: '0px 0px -45% 0px' });
+      vigia.observe(granDia);
     }
   }
   updateRsvpShortcut();
