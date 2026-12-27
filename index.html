@@ -401,6 +401,18 @@ h2.title{
 /* ---------- cierre ---------- */
 .closing{min-height:420px;justify-content:flex-end}
 .closing .hero-names .serif{font-size:1.7rem}
+/* ---------- cierre en papel ---------- */
+.card.cierre-papel{position:relative;background:#faf7ef url('papel.jpg') repeat;background-size:300px 300px}
+.cierre-papel::before{
+  content:'';position:absolute;inset:12px;pointer-events:none;
+  border:1px solid rgba(119,23,39,.2);border-radius:3px;
+}
+.cierre-papel .photo-art.closing{min-height:210px;background:none;justify-content:center}
+.cierre-papel .photo-art::before{content:none}
+.cierre-papel .hero-names{margin:0;padding:2rem 1.6rem;color:var(--guinda)}
+.cierre-papel .hero-names .serif{text-shadow:none}
+@media(min-width:520px){.cierre-papel .photo-art.closing{min-height:310px}}
+
 .toast{
   position:fixed;bottom:1.5rem;left:50%;transform:translate(-50%,20px);
   background:var(--tinta);color:var(--marfil);border-radius:4px;
@@ -703,11 +715,11 @@ h2.title{
 
 
   <!-- ============ CIERRE ============ -->
-  <footer class="card photo">
+  <footer class="card photo cierre-papel">
     <div class="photo-art closing">
       <div class="hero-names">
         <div class="serif">Ximena &amp; Miguel</div>
-        <span>19 · 06 · 27 · Jardín Piedra y Viento</span>
+        <span>19 · 06 · 27<br>Jardín Piedra y Viento</span>
       </div>
     </div>
   </footer>
